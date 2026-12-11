@@ -1125,5 +1125,6 @@
   "verify_email": "Verify Email",
   "verify_mobile": "Verify Mobile Number",
   "resend_code": "Resend Code",
-  "resend_code_in": "Resend in"
+  "resend_code_in": "Resend in",
+  "powered_by": "Designed & Developed by"
 }

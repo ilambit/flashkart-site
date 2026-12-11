@@ -40,6 +40,20 @@ import useFullCategoryTree from "@/hooks/useFullCategoryTree";
 // Must match shopModeSlice's initial `mode` or the SSR query key mismatches on hydration.
 const SHOP_MODE_SSR_DEFAULT = "quick";
 
+const getNextHomeLayoutPageParam = (lastPage: any, allPages: any[]) => {
+  const nextOffset = (allPages ?? []).reduce(
+    (sum, page) => sum + (page?.layout?.sections?.length ?? 0),
+    0,
+  );
+  const totalSections = lastPage?.total_sections;
+  const lastPageCount = lastPage?.layout?.sections?.length ?? 0;
+  const hasMore =
+    typeof totalSections === "number"
+      ? nextOffset < totalSections
+      : lastPageCount >= HOME_LAYOUT_INITIAL_SECTION_LIMIT;
+  return hasMore ? nextOffset : undefined;
+};
+
 
 interface HomeLayoutProps {
   initialHomeLayout?: any;
@@ -248,19 +262,7 @@ const HomeLayout = ({ initialHomeLayout = null }: HomeLayoutProps) => {
       return response?.data ?? null;
     },
     initialPageParam: 0,
-    getNextPageParam: (lastPage: any, allPages: any[]) => {
-      const nextOffset = (allPages ?? []).reduce(
-        (sum, page) => sum + (page?.layout?.sections?.length ?? 0),
-        0,
-      );
-      const totalSections = lastPage?.total_sections;
-      const lastPageCount = lastPage?.layout?.sections?.length ?? 0;
-      const hasMore =
-        typeof totalSections === "number"
-          ? nextOffset < totalSections
-          : lastPageCount >= HOME_LAYOUT_INITIAL_SECTION_LIMIT;
-      return hasMore ? nextOffset : undefined;
-    },
+    getNextPageParam: getNextHomeLayoutPageParam,
     enabled: !!(latitude && longitude),
     initialData: ssrSeed as any,
     initialDataUpdatedAt: ssrSeed ? mountedAt : undefined,
@@ -353,6 +355,7 @@ const HomeLayout = ({ initialHomeLayout = null }: HomeLayoutProps) => {
           return response?.data ?? null;
         },
         initialPageParam: 0,
+        getNextPageParam: getNextHomeLayoutPageParam,
         staleTime: 1000 * 60 * 5,
       });
     },

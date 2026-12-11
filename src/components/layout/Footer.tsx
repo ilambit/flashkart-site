@@ -628,16 +628,33 @@ const Footer = () => {
         {/* Copyright and locale controls */}
         <div className="w-full px-4 md:px-8 lg:px-16">
           <div className="flex flex-col items-center gap-4 pt-6 pb-[144px] md:pb-6 md:flex-row md:justify-between md:pr-16 lg:pr-20">
-            <p className="text-sm opacity-90">
-              {isHydrated ? setting?.web_settings?.copyright_details || "" : ""}
-              {isHydrated && setting?.demo_mode == 1 && (
-                <span className="block text-xs opacity-70 mt-1">
-                  This app uses publicly available data for demonstration and
-                  testing purposes only. The data may be subject to
-                  third-party copyrights or trademarks.
-                </span>
-              )}
-            </p>
+            <div className="flex flex-col items-center md:items-start gap-1.5 text-center md:text-start">
+              {isHydrated &&
+                (setting?.web_settings?.copyright_details ||
+                  setting?.demo_mode == 1) && (
+                  <p className="text-sm opacity-90">
+                    {setting?.web_settings?.copyright_details || ""}
+                    {setting?.demo_mode == 1 && (
+                      <span className="block text-xs opacity-70 mt-1">
+                        This app uses publicly available data for demonstration
+                        and testing purposes only. The data may be subject to
+                        third-party copyrights or trademarks.
+                      </span>
+                    )}
+                  </p>
+                )}
+              <p className="text-xs sm:text-sm text-white/75">
+                {t("powered_by") || "Powered by"}{" "}
+                <Link
+                  href="https://www.ilambit.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-white hover:primaryColor transition-colors duration-300"
+                >
+                  ilambit Technologies
+                </Link>
+              </p>
+            </div>
 
             {/* Locale controls */}
             <div className="flex flex-wrap items-center justify-center gap-3 md:ml-auto md:mr-4">
